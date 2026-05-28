@@ -1,0 +1,27 @@
+{
+  "name": "cypress-mcp-debugging-demo",
+  "version": "1.0.0",
+  "description": "Complete Cypress + Chrome DevTools MCP local debugging setup for remote debugging of live browser sessions",
+  "main": "index.js",
+  "scripts": {
+    "cy:open": "set CYPRESS_REMOTE_DEBUGGING_PORT=59210 && cypress open --e2e --browser chrome",
+    "cy:run": "set CYPRESS_REMOTE_DEBUGGING_PORT=59210 && cypress run --browser chrome",
+    "cy:open:unix": "CYPRESS_REMOTE_DEBUGGING_PORT=59210 cypress open --e2e --browser chrome",
+    "cy:run:unix": "CYPRESS_REMOTE_DEBUGGING_PORT=59210 cypress run --browser chrome",
+    "mcp:start": "npx chrome-devtools-mcp@latest --browserUrl=http://127.0.0.1:59210",
+    "test": "npm run cy:run"
+  },
+  "keywords": [
+    "cypress",
+    "mcp",
+    "chrome-devtools",
+    "debugging",
+    "remote-debugging"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "cypress": "^13.15.0"
+  },
+  "dependencies": {}
+}
